@@ -9,6 +9,5 @@ from marvin_integration_sdk.ai import AIProviderPlugin
 from .provider import AnthropicProvider
 
 __all__ = ["AnthropicProvider", "plugin"]
-__version__ = "0.1.0"
 
 plugin = AIProviderPlugin(slug="anthropic", name="Anthropic", provider=AnthropicProvider, description="Claude, through Anthropic's Messages API.")
