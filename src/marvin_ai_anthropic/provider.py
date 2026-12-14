@@ -9,6 +9,7 @@ from typing import Any
 
 from marvin_integration_sdk.ai import (
     API_KEY,
+    BASE_URL,
     AIProvider,
     CompletionOptions,
     CompletionResult,
@@ -111,7 +112,7 @@ class AnthropicProvider(AIProvider):
     supports_vision = True
     supports_structured_output = True
     supports_tool_calls = True
-    credentials = (API_KEY,)
+    credentials = (API_KEY, BASE_URL)
     prices = ANTHROPIC_PRICES
     default_model = "claude-sonnet-5"
     suggested_models = tuple(ANTHROPIC_PRICES)
@@ -126,7 +127,7 @@ class AnthropicProvider(AIProvider):
 
     @classmethod
     def from_credentials(cls, values: Mapping[str, Any]) -> AnthropicProvider:
-        return cls(api_key=values.get("api_key") or "")
+        return cls(api_key=values.get("api_key") or "", base_url=values.get("base_url") or None)
 
     def _client(self):
         try:
