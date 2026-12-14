@@ -1,7 +1,7 @@
 """Anthropic for Marvin: Claude through the Messages API, as an AI provider plugin.
 
-One entry point in ``marvin.ai_providers``: ``anthropic``. It replaces Marvin core's built-in provider of
-the same slug and reads the same setting (``ANTHROPIC_API_KEY``) or a workspace's own key.
+One entry point in ``marvin.ai_providers``: ``anthropic``. It reads ``ANTHROPIC_API_KEY`` or a workspace's
+own key.
 """
 
 from marvin_integration_sdk.ai import AIProviderPlugin

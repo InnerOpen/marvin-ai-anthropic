@@ -12,26 +12,14 @@ Anthropic for [Marvin](https://github.com/InnerOpen/marvin), as an AI provider p
 
 ## Install
 
-Marvin installs site-wide plugins at pod start from the chart's `plugins.packages` list. Only a
-platform admin installs plugins; every workspace can then pick the provider in **Settings → AI**.
+This plugin is baked into the Marvin backend image (the `plugins` group in Marvin's `pyproject.toml`, pinned
+to a release tag), so there is nothing to install. Only a platform admin changes what the image holds; every
+workspace can then pick the provider in **Settings → AI**. To change the version, move the pin in Marvin.
+An entry in the chart's `plugins.packages` for a package the image already has is dropped in favour of the
+image's copy.
 
-```yaml
-plugins:
-  packages:
-    - https://github.com/InnerOpen/marvin-integration-sdk/archive/refs/heads/develop.tar.gz
-    - https://github.com/InnerOpen/marvin-ai-anthropic/archive/refs/heads/main.tar.gz
-```
-
-Requires Marvin with the AI provider contract (`marvin-integration-sdk` 0.8+). The plugin registers in
-the `marvin.ai_providers` entry-point group under the slug `anthropic`. Marvin core still has a built-in
-`anthropic` provider; once this plugin is installed it **replaces** it (the log says `AI provider plugin
-'anthropic' replaces core's built-in 'anthropic'`) and reads the same setting, so nothing else changes.
-**Admin → Plugins** lists `marvin-ai-anthropic` with kind *AI provider*.
-
-> pip puts `anthropic` and its dependencies (`httpx`, `pydantic`, `anyio`, `jiter`…) into the plugins
-> volume, and `PYTHONPATH` comes before the image's site-packages, so those copies replace the image's
-> own versions at runtime. Check that the versions pip picks match Marvin's lock before installing this
-> in production.
+It registers in the `marvin.ai_providers` entry-point group under the slug `anthropic`. Marvin core ships no AI
+provider of its own. **Admin → Plugins** lists `marvin-ai-anthropic` with kind *AI provider*.
 
 ## Settings
 
