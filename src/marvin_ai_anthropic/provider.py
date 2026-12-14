@@ -263,9 +263,6 @@ class AnthropicProvider(AIProvider):
                 logger.warning("%s refuses a forced tool choice; asking it to call the tool instead", model)
         return client.messages.create(**_unforced(kwargs, instruction))
 
-    def complete_structured(self, messages: list[Message], model: str, output_schema: dict, options: CompletionOptions | None = None) -> dict:
-        return _parsed(self._structured_response(messages, model, output_schema, options))
-
     def execute_operation(self, messages, model, output_schema, options=None):
         resp = self._structured_response(messages, model, output_schema, options)
         parsed = _parsed(resp)

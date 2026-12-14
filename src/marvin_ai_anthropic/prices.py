@@ -8,17 +8,12 @@ takes the price of the id it extends; a model that isn't listed has no estimate 
 counts the run as unpriced). A new model's price is a release of this package, not of Marvin.
 """
 
-from marvin_integration_sdk.ai import ModelPrice
+from functools import partial
 
+from marvin_integration_sdk.ai import ModelPrice, cache_priced
 
-def _price(input_per_1m: float, output_per_1m: float) -> ModelPrice:
-    """A model's price with Anthropic's cache rates: reads at a tenth of the input rate, writes at 1.25×."""
-    return ModelPrice(
-        input_per_1m=input_per_1m,
-        output_per_1m=output_per_1m,
-        cached_input_per_1m=round(input_per_1m * 0.1, 6),
-        cache_write_per_1m=round(input_per_1m * 1.25, 6),
-    )
+# Anthropic's cache rates: reads at a tenth of the input rate, writes at 1.25x.
+_price = partial(cache_priced, cache_write_ratio=1.25)
 
 
 ANTHROPIC_PRICES: dict[str, ModelPrice] = {
