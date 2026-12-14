@@ -130,10 +130,8 @@ class AnthropicProvider(AIProvider):
         return cls(api_key=values.get("api_key") or "", base_url=values.get("base_url") or None)
 
     def _client(self):
-        try:
-            import anthropic
-        except ImportError:
-            raise ImportError("The Anthropic SDK is not installed (pip install marvin-ai-anthropic brings it).") from None
+        import anthropic
+
         return anthropic.Anthropic(api_key=self._api_key, base_url=self._base_url, http_client=self._http_client, max_retries=self._max_retries)
 
     def _render_content(self, content):
@@ -149,14 +147,9 @@ class AnthropicProvider(AIProvider):
         return blocks
 
     def _split_messages(self, messages: list[Message]):
-        system = " ".join(m.content for m in messages if m.role == "system" and isinstance(m.content, str))
-        chat = [{"role": m.role, "content": self._render_content(m.content)} for m in messages if m.role != "system"]
-        return system or None, chat
+        """``(system, chat)`` in Anthropic's shape.
 
-    def _split_tool_messages(self, messages: list[Message]):
-        """Like _split_messages, but renders the tool-calling round-trip into Anthropic's blocks.
-
-        assistant tool calls become `tool_use` blocks; role="tool" results become `tool_result`
+        Assistant tool calls become `tool_use` blocks; role="tool" results become `tool_result`
         blocks in a user message (consecutive results are merged into one user turn, as Anthropic
         expects the results immediately following the assistant's tool_use).
         """
@@ -209,7 +202,7 @@ class AnthropicProvider(AIProvider):
         tool_choice: str = "auto",
     ) -> CompletionResult:
         opts = options or CompletionOptions()
-        system, chat = self._split_tool_messages(messages)
+        system, chat = self._split_messages(messages)
         kwargs = {
             "model": model,
             "messages": chat,

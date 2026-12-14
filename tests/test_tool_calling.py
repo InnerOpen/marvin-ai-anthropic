@@ -44,7 +44,7 @@ def test_splits_tool_roundtrip():
         Message(role="assistant", content="Let me look.", tool_calls=[ToolCall(id="tu_1", name="get_entry", arguments={"slug": "about"})]),
         Message(role="tool", content='{"title":"About"}', tool_call_id="tu_1"),
     ]
-    system, chat = provider._split_tool_messages(messages)
+    system, chat = provider._split_messages(messages)
 
     assert system == "You are Marvin."
     # assistant turn carries a text block + a tool_use block
@@ -60,7 +60,7 @@ def test_splits_tool_roundtrip():
 
 def test_a_tool_call_without_text_has_no_text_block():
     provider = AnthropicProvider(api_key="x")
-    _, chat = provider._split_tool_messages([Message(role="assistant", content="  ", tool_calls=[ToolCall(id="a", name="t", arguments={})])])
+    _, chat = provider._split_messages([Message(role="assistant", content="  ", tool_calls=[ToolCall(id="a", name="t", arguments={})])])
     assert [b["type"] for b in chat[0]["content"]] == ["tool_use"]
 
 
@@ -71,7 +71,7 @@ def test_merges_consecutive_tool_results():
         Message(role="tool", content="ra", tool_call_id="a"),
         Message(role="tool", content="rb", tool_call_id="b"),
     ]
-    _system, chat = provider._split_tool_messages(messages)
+    _system, chat = provider._split_messages(messages)
     # both results collapse into a single user turn with two tool_result blocks
     result_turn = chat[1]
     assert result_turn["role"] == "user"
