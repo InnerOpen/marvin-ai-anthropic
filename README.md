@@ -38,7 +38,7 @@ the `marvin.ai_providers` entry-point group under the slug `anthropic`. Marvin c
 | Setting | |
 |---|---|
 | `ANTHROPIC_API_KEY` | secret, masked |
-| `ANTHROPIC_BASE_URL` | optional endpoint override (a proxy or gateway); a workspace's provider row sets its own `base_url` |
+| `ANTHROPIC_BASE_URL` | optional endpoint override (a proxy or gateway); a workspace's provider row sets its own `base_url`. Redirects from a base URL aren't followed, so give its final address |
 
 Platform credentials apply to every workspace in *platform* credential mode; a workspace in *workspace*
 mode uses its own key (a workspace secret).

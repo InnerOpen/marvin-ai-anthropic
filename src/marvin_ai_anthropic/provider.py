@@ -132,6 +132,11 @@ class AnthropicProvider(AIProvider):
     def _client(self):
         import anthropic
 
+        # With a base URL, don't follow redirects: Marvin checks the address a workspace configures, not wherever that
+        # server points next. It can't tell that one from an operator's, so both are treated alike; Anthropic's own
+        # endpoint keeps the SDK's client.
+        if self._base_url and self._http_client is None:
+            self._http_client = anthropic.DefaultHttpxClient(follow_redirects=False)
         return anthropic.Anthropic(api_key=self._api_key, base_url=self._base_url, http_client=self._http_client, max_retries=self._max_retries)
 
     def _render_content(self, content):
